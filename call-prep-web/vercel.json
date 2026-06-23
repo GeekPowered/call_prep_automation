@@ -1,8 +1,5 @@
 {
-  "crons": [
-    {
-      "path": "/api/cron",
-      "schedule": "0 14 * * 1"
-    }
-  ]
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "framework": null
 }
