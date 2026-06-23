@@ -1,15 +1,22 @@
 {
   "name": "GPS Call Prep - Pull Brief",
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "gps-call-prep-v2",
+  "tags": [],
   "nodes": [
     {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567801",
+      "id": "node-webhook-001",
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [
-        240,
-        300
-      ],
+      "position": [240, 300],
       "parameters": {
         "httpMethod": "POST",
         "path": "call-prep-pull",
@@ -17,277 +24,44 @@
       }
     },
     {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567802",
+      "id": "node-config-002",
       "name": "Get Client Config",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        480,
-        300
-      ],
+      "position": [480, 300],
       "parameters": {
-        "jsCode": "const CLIENT_CONFIG = {\n  \"Ameda\": { gsc_domain: \"sc-domain:ameda.com\", ga4_property: \"properties/374843282\", semrush_campaign_id: \"13372040_1264548\", semrush_url: \"*.ameda.com/*\", clickup_list_id: \"900601355103\" },\n  \"Biomotion\": { gsc_domain: \"sc-domain:biomotionpt.com\", ga4_property: \"properties/300190949\", semrush_campaign_id: \"3968650070\", semrush_url: \"*.biomotionpt.com/*\", callrail_company_id: \"COM1fc3878e62c24717b684c070726f433d\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164844937\" },\n  \"Blinds\": { gsc_domain: \"sc-domain:blindsbrothers.com\", ga4_property: \"properties/299305557\", semrush_campaign_id: \"2238329\", semrush_url: \"*.blindsbrothers.com/*\", callrail_company_id: \"COM6de52fb4fe124584a1f78dd9b6742dec\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164844912\" },\n  \"CWA\": { gsc_domain: \"sc-domain:carwashadvisory.com\", ga4_property: \"properties/312079751\", clickup_list_id: \"175105476\", callrail_company_id: \"774408559\", callrail_api_key: \"cwa\", semrush_campaign_id: \"7643107\", semrush_url: \"*.carwashadvisory.com/*\" },\n  \"Cloud Roofing\": { gsc_domain: \"sc-domain:cloudroofing.com\", ga4_property: \"properties/300256519\", semrush_campaign_id: \"6254364\", semrush_url: \"*.cloudroofing.com/*\", callrail_company_id: \"COM1464e686ad354d65a41aafc11386da79\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164909316\" },\n  \"Cold Is On The Right\": { gsc_domain: \"sc-domain:coldisontheright.com\", ga4_property: \"properties/374843282\", semrush_campaign_id: \"25699264_3350893\", semrush_url: \"*.coldisontheright.com/*\", callrail_company_id: \"COM01997747faf57bfbb71e9d4df9e431f5\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"901111344497\" },\n  \"Desert Shade\": { gsc_domain: \"sc-domain:desertshadelv.com\", ga4_property: \"properties/488101745\", semrush_campaign_id: \"24485072_3005539\", semrush_url: \"*.desertshadelv.com/*\", callrail_company_id: \"COM9956ff58c4594ded9f5046fac9aec6c8\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"901110470697\" },\n  \"Ferguson\": { gsc_domain: \"sc-domain:fergusonplasticsurgerysa.com\", ga4_property: \"properties/495564643\", semrush_campaign_id: \"25330083_3314231\", semrush_url: \"*.fergusonplasticsurgerysa.com/*\", callrail_company_id: \"COM01989a3840027eca8ef82d4473d6150f\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"901111059573\" },\n  \"Fox Granite\": { gsc_domain: \"sc-domain:foxgranitecountertops.com\", ga4_property: \"properties/316370825\", semrush_campaign_id: \"2914118057\", semrush_url: \"*.foxgranitecountertops.com/*\", callrail_company_id: \"COM0e86e261d2454fd6953f3c7ed18fc98f\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164844830\" },\n  \"Geek Powered\": { gsc_domain: \"sc-domain:geekpoweredstudios.com\", ga4_property: \"properties/294943861\", callrail_company_id: \"COM6e175600682243b19286cb20b6ecb8ea\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164845425\" },\n  \"Green Energy\": { gsc_domain: \"sc-domain:greenenergyofsanantonio.com\", ga4_property: \"properties/295101655\", semrush_campaign_id: \"1099147\", semrush_url: \"*.greenenergyofsanantonio.com/*\", callrail_company_id: \"COM4b544e40b2d44449be546f3657810052\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164844616\" },\n  \"GAPC\": { gsc_domain: \"sc-domain:greateraustinpain.com\", ga4_property: \"properties/300276269\", semrush_campaign_id: \"2402350_2601639\", semrush_url: \"*.greateraustinpain.com/*\", callrail_company_id: \"COM2a22f971082b4c648641aab0a835ce63\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164844972\" },\n  \"Hartley\": { gsc_domain: \"sc-domain:hartleywindowcoverings.com\", ga4_property: \"properties/299170956\", semrush_campaign_id: \"5197216\", semrush_url: \"*.hartleywindowcoverings.com/*\", callrail_company_id: \"COM893b802c4cc44ed19dd0ca927b16cf13\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164910081\" },\n  \"Int Bio\": { gsc_domain: \"sc-domain:int-bio.com\", ga4_property: \"properties/306552442\", semrush_campaign_id: \"11205575_870967\", semrush_url: \"*.int-bio.com/*\", clickup_list_id: \"900600278827\" },\n  \"Jason's Water\": { gsc_domain: \"sc-domain:jasonswatersofteners.com\", ga4_property: \"properties/300321498\", semrush_campaign_id: \"240678\", semrush_url: \"*.jasonswatersofteners.com/*\", callrail_company_id: \"COM5bd37de287ba45cda3519494a59f5438\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164845254\" },\n  \"Louis Laves\": { gsc_domain: \"sc-domain:louislaves-webb.com\", ga4_property: \"properties/300195968\", semrush_campaign_id: \"1277035086\", semrush_url: \"*.louislaves-webb.com/*\", callrail_company_id: \"COM1183d2b1b10e42b5bf66dc59bee43d99\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"116272972\" },\n  \"MRG\": { gsc_domain: \"sc-domain:mrgpartners.com\", ga4_property: \"properties/300296915\", semrush_campaign_id: \"3314339\", semrush_url: \"*.mrgpartners.com/*\", callrail_company_id: \"COM52d564efb97142bd9deaa79e27007437\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164845079\" },\n  \"Pauly Presley\": { gsc_domain: \"sc-domain:paulypresleyrealty.com\", ga4_property: \"properties/300146105\", semrush_campaign_id: \"56790\", semrush_url: \"*.paulypresleyrealty.com/*\", callrail_company_id: \"COMeaacacd1a17c44f4b319df4ec25e4cc0\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"116257422\" },\n  \"Peak Performance\": { gsc_domain: \"sc-domain:peakperformanceprosper.com\", ga4_property: \"properties/448093744\", semrush_campaign_id: \"27657576_3847876\", semrush_url: \"*.peakperformanceprosper.com/*\", callrail_company_id: \"COM019b0e3c8df97fcfa96468df068f74c2\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"901112224603\" },\n  \"Primetime\": { gsc_domain: \"sc-domain:primetimepdr.com\", ga4_property: \"properties/300028716\", callrail_company_id: \"COM2745fc0b29cb4eaa9e2884743bc837cf\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164845237\" },\n  \"ScaleTime\": { gsc_domain: \"sc-domain:scaletime.co\", ga4_property: \"properties/316919056\", semrush_campaign_id: \"19029523_2103588\", semrush_url: \"*.scaletime.co/*\", callrail_company_id: \"COMb9e69ced4fc84ba197f2d003473da9a5\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"163291115\" },\n  \"Serview\": { gsc_domain: \"sc-domain:serviewhomepros.com\", ga4_property: \"properties/299158231\", callrail_company_id: \"COMe12fe007508d4b429877c5ab9d944757\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164844963\", semrush_campaign_id: \"5265966\", semrush_url: \"*.serviewhomepros.com/*\" },\n  \"Sierra Integrative\": { gsc_domain: \"sc-domain:sierraintegrative.com\", ga4_property: \"properties/319734987\", callrail_company_id: \"COM7f42da6d986b4879aa01e3b29d50e790\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"176665861\" },\n  \"SWHP\": { gsc_domain: \"sc-domain:southwesternhomeproducts.com\", ga4_property: \"properties/316748533\", semrush_campaign_id: \"5018818\", semrush_url: \"*.southwesternhomeproducts.com/*\", callrail_company_id: \"COM9313827df8074e21934b22fb7e53507a\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164844816\" },\n  \"Stan's Heating\": { gsc_domain: \"sc-domain:stansac.com\", ga4_property: \"properties/296665304\", semrush_campaign_id: \"433659\", semrush_url: \"*.stansac.com/*\", callrail_company_id: \"COM38c75faad3cd42ee900cc01c2dd9542b\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164844843\" },\n  \"TC Tech\": { gsc_domain: \"sc-domain:tctechsystems.com\", ga4_property: \"properties/300122164\", semrush_campaign_id: \"846382\", semrush_url: \"*.tctechsystems.com/*\", callrail_company_id: \"COM5a89c290a4b849dd82819050fef5cc68\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164845165\" },\n  \"Trinidad Vision\": { gsc_domain: \"sc-domain:trinidadvisioncenter.com\", ga4_property: \"properties/475959599\", semrush_campaign_id: \"22798454_2614967\", semrush_url: \"*.trinidadvisioncenter.com/*\", callrail_company_id: \"COMd9874694bc2c4f0993347a3f0dd54901\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"901108240809\" },\n  \"TX & Tucson\": { gsc_domain: \"sc-domain:texasrollingshuttersandscreens.com\", ga4_property: \"properties/299578439\", semrush_campaign_id: \"5101636_1926114\", semrush_url: \"*.texasrollingshuttersandscreens.com/*\", callrail_company_id: \"COM4937c8baaebe446786f7eb2e419a91d0\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"164845049\" },\n  \"Tucson Rolling\": { display_name: \"Tucson Rolling Shutters\", gsc_domain: \"sc-domain:tucsonrollingshutters.com\", ga4_property: \"properties/299605699\", semrush_campaign_id: \"1081495\", semrush_url: \"*.tucsonrollingshutters.com/*\", clickup_list_id: \"116280194\", callrail_company_id: \"COMd34963e451534db78bb5abe653635692\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\" },\n  \"Wagner\": { gsc_domain: \"sc-domain:wagnermechanical.com\", ga4_property: \"properties/333501942\", semrush_campaign_id: \"10598653_752237\", semrush_url: \"*.wagnermechanical.com/*\", callrail_company_id: \"COM90eaa13ea7234315966e3cc5b271b35f\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"900600073943\" },\n  \"Phoenix Rolling\": { display_name: \"Phoenix Rolling Shutters\", gsc_domain: \"sc-domain:phoenixrollingshutters.com\", ga4_property: \"properties/460636982\", semrush_campaign_id: \"20946234_2317188\", semrush_url: \"*.phoenixrollingshutters.com/*\", clickup_list_id: \"116280194\", callrail_company_id: \"COM86fac6ceeb9d4e52ad2f451ad0138768\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\" },\n  \"WET\": { gsc_domain: \"sc-domain:wet-inc.com\", ga4_property: \"properties/300324928\", semrush_campaign_id: \"1109139522\", semrush_url: \"*.wet-inc.com/*\", callrail_company_id: \"COM59c76839737c4a0a8906fa72113e0a27\", callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\", clickup_list_id: \"116281441\" }\n};\n\nconst clientName = $input.first().json.body.client;\nconst config = CLIENT_CONFIG[clientName];\n\nif (!config) {\n  throw new Error(`Unknown client: ${clientName}. Valid clients: ${Object.keys(CLIENT_CONFIG).join(', ')}`);\n}\n\n// Date helpers\nfunction formatDate(d) {\n  return d.toISOString().split('T')[0];\n}\n\nconst now = new Date();\nconst curr_end = new Date(now);\ncurr_end.setDate(curr_end.getDate() - 3); // GSC lag\nconst curr_start = new Date(curr_end);\ncurr_start.setDate(curr_start.getDate() - 30);\n\nconst prev_end = new Date(curr_start);\nprev_end.setDate(prev_end.getDate() - 1);\nconst prev_start = new Date(prev_end);\nprev_start.setDate(prev_start.getDate() - 30);\n\n// ClickUp: tasks updated in last 45 days (ms timestamp)\nconst clickup_since = (Date.now() - 45 * 24 * 60 * 60 * 1000).toString();\n\nreturn [{\n  json: {\n    client_name: clientName,\n    ...config,\n    curr_start: formatDate(curr_start),\n    curr_end: formatDate(curr_end),\n    prev_start: formatDate(prev_start),\n    prev_end: formatDate(prev_end),\n    clickup_since\n  }\n}];"
+        "jsCode": "const CLIENT_CONFIG = {\n  \"Ameda\": {\n    gsc_domain: \"sc-domain:ameda.com\",\n    ga4_property: \"properties/374843282\",\n    semrush_campaign_id: \"13372040_1264548\",\n    clickup_list_id: \"900601355103\"\n  },\n  \"Biomotion\": {\n    gsc_domain: \"sc-domain:biomotionpt.com\",\n    ga4_property: \"properties/300190949\",\n    semrush_campaign_id: \"3968650070\",\n    callrail_company_id: \"COM1fc3878e62c24717b684c070726f433d\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164844937\"\n  },\n  \"Blinds\": {\n    gsc_domain: \"sc-domain:blindsbrothers.com\",\n    ga4_property: \"properties/299305557\",\n    semrush_campaign_id: \"2238329\",\n    callrail_company_id: \"COM6de52fb4fe124584a1f78dd9b6742dec\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164844912\"\n  },\n  \"CWA\": {\n    gsc_domain: \"sc-domain:carwashadvisory.com\",\n    ga4_property: \"properties/312079751\",\n    clickup_list_id: \"175105476\",\n    callrail_company_id: \"774408559\",\n    callrail_api_key: \"cwa\",\n    semrush_campaign_id: \"7643107\"\n  },\n  \"Cloud Roofing\": {\n    gsc_domain: \"sc-domain:cloudroofing.com\",\n    ga4_property: \"properties/300256519\",\n    semrush_campaign_id: \"6254364\",\n    callrail_company_id: \"COM1464e686ad354d65a41aafc11386da79\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164909316\"\n  },\n  \"Cold Is On The Right\": {\n    gsc_domain: \"sc-domain:coldisontheright.com\",\n    ga4_property: \"properties/374843282\",\n    semrush_campaign_id: \"25699264_3350893\",\n    callrail_company_id: \"COM01997747faf57bfbb71e9d4df9e431f5\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"901111344497\"\n  },\n  \"Desert Shade\": {\n    gsc_domain: \"sc-domain:desertshadelv.com\",\n    ga4_property: \"properties/488101745\",\n    semrush_campaign_id: \"24485072_3005539\",\n    callrail_company_id: \"COM9956ff58c4594ded9f5046fac9aec6c8\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"901110470697\"\n  },\n  \"Ferguson\": {\n    gsc_domain: \"sc-domain:fergusonplasticsurgerysa.com\",\n    ga4_property: \"properties/495564643\",\n    semrush_campaign_id: \"25330083_3314231\",\n    callrail_company_id: \"COM01989a3840027eca8ef82d4473d6150f\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"901111059573\"\n  },\n  \"Fox Granite\": {\n    gsc_domain: \"sc-domain:foxgranitecountertops.com\",\n    ga4_property: \"properties/316370825\",\n    semrush_campaign_id: \"2914118057\",\n    callrail_company_id: \"COM0e86e261d2454fd6953f3c7ed18fc98f\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164844830\"\n  },\n  \"Geek Powered\": {\n    gsc_domain: \"sc-domain:geekpoweredstudios.com\",\n    ga4_property: \"properties/294943861\",\n    callrail_company_id: \"COM6e175600682243b19286cb20b6ecb8ea\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164845425\"\n  },\n  \"Green Energy\": {\n    gsc_domain: \"sc-domain:greenenergyofsanantonio.com\",\n    ga4_property: \"properties/295101655\",\n    semrush_campaign_id: \"1099147\",\n    callrail_company_id: \"COM4b544e40b2d44449be546f3657810052\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164844616\"\n  },\n  \"GAPC\": {\n    gsc_domain: \"sc-domain:greateraustinpain.com\",\n    ga4_property: \"properties/300276269\",\n    semrush_campaign_id: \"2402350_2601639\",\n    callrail_company_id: \"COM2a22f971082b4c648641aab0a835ce63\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164844972\"\n  },\n  \"Hartley\": {\n    gsc_domain: \"sc-domain:hartleywindowcoverings.com\",\n    ga4_property: \"properties/299170956\",\n    semrush_campaign_id: \"5197216\",\n    callrail_company_id: \"COM893b802c4cc44ed19dd0ca927b16cf13\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164910081\"\n  },\n  \"Int Bio\": {\n    gsc_domain: \"sc-domain:int-bio.com\",\n    ga4_property: \"properties/306552442\",\n    semrush_campaign_id: \"11205575_870967\",\n    clickup_list_id: \"900600278827\"\n  },\n  \"Jason's Water\": {\n    gsc_domain: \"sc-domain:jasonswatersofteners.com\",\n    ga4_property: \"properties/300321498\",\n    semrush_campaign_id: \"240678\",\n    callrail_company_id: \"COM5bd37de287ba45cda3519494a59f5438\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164845254\"\n  },\n  \"Louis Laves\": {\n    gsc_domain: \"sc-domain:louislaves-webb.com\",\n    ga4_property: \"properties/300195968\",\n    semrush_campaign_id: \"1277035086\",\n    callrail_company_id: \"COM1183d2b1b10e42b5bf66dc59bee43d99\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"116272972\"\n  },\n  \"MRG\": {\n    gsc_domain: \"sc-domain:mrgpartners.com\",\n    ga4_property: \"properties/300296915\",\n    semrush_campaign_id: \"3314339\",\n    callrail_company_id: \"COM52d564efb97142bd9deaa79e27007437\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164845079\"\n  },\n  \"Pauly Presley\": {\n    gsc_domain: \"sc-domain:paulypresleyrealty.com\",\n    ga4_property: \"properties/300146105\",\n    semrush_campaign_id: \"56790\",\n    callrail_company_id: \"COMeaacacd1a17c44f4b319df4ec25e4cc0\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"116257422\"\n  },\n  \"Peak Performance\": {\n    gsc_domain: \"sc-domain:peakperformanceprosper.com\",\n    ga4_property: \"properties/448093744\",\n    semrush_campaign_id: \"27657576_3847876\",\n    callrail_company_id: \"COM019b0e3c8df97fcfa96468df068f74c2\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"901112224603\"\n  },\n  \"Primetime\": {\n    gsc_domain: \"sc-domain:primetimepdr.com\",\n    ga4_property: \"properties/300028716\",\n    callrail_company_id: \"COM2745fc0b29cb4eaa9e2884743bc837cf\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164845237\"\n  },\n  \"ScaleTime\": {\n    gsc_domain: \"sc-domain:scaletime.co\",\n    ga4_property: \"properties/316919056\",\n    semrush_campaign_id: \"19029523_2103588\",\n    callrail_company_id: \"COMb9e69ced4fc84ba197f2d003473da9a5\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"163291115\"\n  },\n  \"Serview\": {\n    gsc_domain: \"sc-domain:serviewhomepros.com\",\n    ga4_property: \"properties/299158231\",\n    callrail_company_id: \"COMe12fe007508d4b429877c5ab9d944757\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164844963\",\n    semrush_campaign_id: \"5265966\"\n  },\n  \"Sierra Integrative\": {\n    gsc_domain: \"sc-domain:sierraintegrative.com\",\n    ga4_property: \"properties/319734987\",\n    callrail_company_id: \"COM7f42da6d986b4879aa01e3b29d50e790\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"176665861\"\n  },\n  \"SWHP\": {\n    gsc_domain: \"sc-domain:southwesternhomeproducts.com\",\n    ga4_property: \"properties/316748533\",\n    semrush_campaign_id: \"5018818\",\n    callrail_company_id: \"COM9313827df8074e21934b22fb7e53507a\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164844816\"\n  },\n  \"Stan's Heating\": {\n    gsc_domain: \"sc-domain:stansac.com\",\n    ga4_property: \"properties/296665304\",\n    semrush_campaign_id: \"433659\",\n    callrail_company_id: \"COM38c75faad3cd42ee900cc01c2dd9542b\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164844843\"\n  },\n  \"TC Tech\": {\n    gsc_domain: \"sc-domain:tctechsystems.com\",\n    ga4_property: \"properties/300122164\",\n    semrush_campaign_id: \"846382\",\n    callrail_company_id: \"COM5a89c290a4b849dd82819050fef5cc68\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164845165\"\n  },\n  \"Trinidad Vision\": {\n    gsc_domain: \"sc-domain:trinidadvisioncenter.com\",\n    ga4_property: \"properties/475959599\",\n    semrush_campaign_id: \"22798454_2614967\",\n    callrail_company_id: \"COMd9874694bc2c4f0993347a3f0dd54901\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"901108240809\"\n  },\n  \"TX & Tucson\": {\n    gsc_domain: \"sc-domain:texasrollingshuttersandscreens.com\",\n    ga4_property: \"properties/299578439\",\n    semrush_campaign_id: \"5101636_1926114\",\n    callrail_company_id: \"COM4937c8baaebe446786f7eb2e419a91d0\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"164845049\"\n  },\n  \"Tucson Rolling\": {\n    gsc_domain: \"sc-domain:tucsonrollingshutters.com\",\n    ga4_property: \"properties/299605699\",\n    semrush_campaign_id: \"1081495\",\n    clickup_list_id: \"116280194\",\n    callrail_company_id: \"COMd34963e451534db78bb5abe653635692\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\"\n  },\n  \"Wagner\": {\n    gsc_domain: \"sc-domain:wagnermechanical.com\",\n    ga4_property: \"properties/333501942\",\n    semrush_campaign_id: \"10598653_752237\",\n    callrail_company_id: \"COM90eaa13ea7234315966e3cc5b271b35f\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"900600073943\"\n  },\n  \"Phoenix Rolling\": {\n    gsc_domain: \"sc-domain:phoenixrollingshutters.com\",\n    ga4_property: \"properties/460636982\",\n    semrush_campaign_id: \"20946234_2317188\",\n    clickup_list_id: \"116280194\",\n    callrail_company_id: \"COM86fac6ceeb9d4e52ad2f451ad0138768\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\"\n  },\n  \"WET\": {\n    gsc_domain: \"sc-domain:wet-inc.com\",\n    ga4_property: \"properties/300324928\",\n    semrush_campaign_id: \"1109139522\",\n    callrail_company_id: \"COM59c76839737c4a0a8906fa72113e0a27\",\n    callrail_account_id: \"ACCaadc587a14974a0d9a5497cbde47b2c0\",\n    clickup_list_id: \"116281441\"\n  }\n};\n\nconst body = $input.first().json.body || $input.first().json;\nconst clientName = body.client;\n\nif (!clientName) {\n  throw new Error('No client name provided in request body. Expected: { \"client\": \"ClientName\" }');\n}\n\nconst config = CLIENT_CONFIG[clientName];\n\nif (!config) {\n  const available = Object.keys(CLIENT_CONFIG).join(', ');\n  throw new Error(`Client \"${clientName}\" not found. Available clients: ${available}`);\n}\n\nreturn [{\n  json: {\n    client_name: clientName,\n    ...config\n  }\n}];"
       }
     },
     {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567803",
-      "name": "Refresh Google Token",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        720,
-        300
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "https://oauth2.googleapis.com/token",
-        "sendBody": true,
-        "contentType": "form-urlencoded",
-        "bodyParameters": {
-          "parameters": [
-            {
-              "name": "client_id",
-              "value": "={{ $vars.GOOGLE_CLIENT_ID }}"
-            },
-            {
-              "name": "client_secret",
-              "value": "={{ $vars.GOOGLE_CLIENT_SECRET }}"
-            },
-            {
-              "name": "refresh_token",
-              "value": "={{ $vars.GOOGLE_REFRESH_TOKEN }}"
-            },
-            {
-              "name": "grant_type",
-              "value": "refresh_token"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567804",
-      "name": "GSC - Current Period",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        200
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "={{ 'https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent($('Get Client Config').first().json.gsc_domain) + '/searchAnalytics/query' }}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "={{ 'Bearer ' + $('Refresh Google Token').first().json.access_token }}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify({ startDate: $('Get Client Config').first().json.curr_start, endDate: $('Get Client Config').first().json.curr_end, dimensions: ['page'], rowLimit: 10 }) }}"
-      }
-    },
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567805",
-      "name": "GSC - Previous Period",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        420
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "={{ 'https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent($('Get Client Config').first().json.gsc_domain) + '/searchAnalytics/query' }}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "={{ 'Bearer ' + $('Refresh Google Token').first().json.access_token }}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify({ startDate: $('Get Client Config').first().json.prev_start, endDate: $('Get Client Config').first().json.prev_end, dimensions: ['page'], rowLimit: 10 }) }}"
-      }
-    },
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567806",
-      "name": "GA4 - Current Period",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        640
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "={{ 'https://analyticsdata.googleapis.com/v1beta/' + $('Get Client Config').first().json.ga4_property + ':runReport' }}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "={{ 'Bearer ' + $('Refresh Google Token').first().json.access_token }}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify({ dateRanges: [{ startDate: $('Get Client Config').first().json.curr_start, endDate: $('Get Client Config').first().json.curr_end }], dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }, { name: 'newUsers' }, { name: 'conversions' }] }) }}"
-      }
-    },
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567807",
-      "name": "GA4 - Previous Period",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        860
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "={{ 'https://analyticsdata.googleapis.com/v1beta/' + $('Get Client Config').first().json.ga4_property + ':runReport' }}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "={{ 'Bearer ' + $('Refresh Google Token').first().json.access_token }}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify({ dateRanges: [{ startDate: $('Get Client Config').first().json.prev_start, endDate: $('Get Client Config').first().json.prev_end }], dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }, { name: 'newUsers' }, { name: 'conversions' }] }) }}"
-      }
-    },
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567808",
-      "name": "ClickUp - Recent Tasks",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        1080
-      ],
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $('Get Client Config').first().json.clickup_list_id ? 'https://api.clickup.com/api/v2/list/' + $('Get Client Config').first().json.clickup_list_id + '/task?date_updated_gt=' + $('Get Client Config').first().json.clickup_since + '&statuses[]=complete&include_closed=true' : 'https://httpbin.org/get?skip=true' }}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "={{ $vars.CLICKUP_API_TOKEN }}"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567809",
-      "name": "Semrush - Keywords",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        1300
-      ],
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $('Get Client Config').first().json.semrush_campaign_id ? 'https://api.semrush.com/reports/v1/projects/' + $('Get Client Config').first().json.semrush_campaign_id.split('_')[0] + '/tracking/overview/?key=' + $vars.SEMRUSH_API_KEY + '&display_limit=10&display_filter=%2B%7CPo%7CLt%7C11' : 'https://httpbin.org/get?skip=true' }}"
-      }
-    },
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567810",
-      "name": "CallRail - Recent Calls",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        1520
-      ],
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $('Get Client Config').first().json.callrail_company_id ? 'https://api.callrail.com/v3/a/' + $('Get Client Config').first().json.callrail_account_id + '/calls.json?company_id=' + $('Get Client Config').first().json.callrail_company_id + '&start_date=' + $('Get Client Config').first().json.curr_start + '&end_date=' + $('Get Client Config').first().json.curr_end + '&fields=first_call_inserted,duration,answered,tracking_source,keywords&per_page=100' : 'https://httpbin.org/get?skip=true' }}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "={{ $('Get Client Config').first().json.callrail_api_key === 'cwa' ? $vars.CALLRAIL_CWA_KEY : $vars.CALLRAIL_GPS_KEY }}"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567811",
-      "name": "Format Data for Claude",
+      "id": "node-fetch-003",
+      "name": "Fetch All Data",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        1200,
-        860
-      ],
+      "position": [720, 300],
       "parameters": {
-        "jsCode": "const config = $('Get Client Config').first().json;\nconst clientName = config.client_name;\nconst currStart = config.curr_start;\nconst currEnd = config.curr_end;\nconst prevStart = config.prev_start;\nconst prevEnd = config.prev_end;\n\n// GSC Data\nlet gscCurrData = null;\nlet gscPrevData = null;\ntry { gscCurrData = $('GSC - Current Period').first().json; } catch(e) {}\ntry { gscPrevData = $('GSC - Previous Period').first().json; } catch(e) {}\n\nfunction sumGSC(data) {\n  if (!data || !data.rows) return { clicks: 0, impressions: 0, ctr: 0, position: 0 };\n  const totals = data.rows.reduce((acc, row) => {\n    acc.clicks += row.clicks || 0;\n    acc.impressions += row.impressions || 0;\n    return acc;\n  }, { clicks: 0, impressions: 0 });\n  totals.ctr = totals.impressions > 0 ? ((totals.clicks / totals.impressions) * 100).toFixed(2) : 0;\n  return totals;\n}\n\nconst gscCurr = sumGSC(gscCurrData);\nconst gscPrev = sumGSC(gscPrevData);\n\nconst gscTopPages = (gscCurrData && gscCurrData.rows) ? gscCurrData.rows.slice(0, 5).map(r => `  - ${r.keys[0]}: ${r.clicks} clicks, ${r.impressions} impressions`).join('\\n') : '  - No data available';\n\n// GA4 Data\nlet ga4CurrData = null;\nlet ga4PrevData = null;\ntry { ga4CurrData = $('GA4 - Current Period').first().json; } catch(e) {}\ntry { ga4PrevData = $('GA4 - Previous Period').first().json; } catch(e) {}\n\nfunction parseGA4(data) {\n  const result = { organic: 0, direct: 0, paid: 0, referral: 0, total: 0, newUsers: 0, conversions: 0 };\n  if (!data || !data.rows) return result;\n  data.rows.forEach(row => {\n    const channel = (row.dimensionValues && row.dimensionValues[0] && row.dimensionValues[0].value) || '';\n    const sessions = parseInt((row.metricValues && row.metricValues[0] && row.metricValues[0].value) || 0);\n    const newUsers = parseInt((row.metricValues && row.metricValues[1] && row.metricValues[1].value) || 0);\n    const conversions = parseInt((row.metricValues && row.metricValues[2] && row.metricValues[2].value) || 0);\n    result.total += sessions;\n    result.newUsers += newUsers;\n    result.conversions += conversions;\n    const ch = channel.toLowerCase();\n    if (ch.includes('organic')) result.organic += sessions;\n    else if (ch.includes('direct')) result.direct += sessions;\n    else if (ch.includes('paid') || ch.includes('cpc')) result.paid += sessions;\n    else if (ch.includes('referral')) result.referral += sessions;\n  });\n  return result;\n}\n\nconst ga4Curr = parseGA4(ga4CurrData);\nconst ga4Prev = parseGA4(ga4PrevData);\n\n// ClickUp Tasks\nlet clickupData = null;\ntry { clickupData = $('ClickUp - Recent Tasks').first().json; } catch(e) {}\nconst completedTasks = (clickupData && clickupData.tasks) ? clickupData.tasks.slice(0, 20).map(t => `  - ${t.name}`).join('\\n') : '  - No completed tasks found';\nconst taskCount = (clickupData && clickupData.tasks) ? clickupData.tasks.length : 0;\n\n// Semrush Data\nlet semrushData = null;\ntry { semrushData = $('Semrush - Keywords').first().json; } catch(e) {}\nlet semrushSection = '  - No Semrush data available';\nif (semrushData && !semrushData.args) {\n  semrushSection = '  - Semrush keyword data retrieved (see raw data for details)';\n}\n\n// CallRail Data\nlet callrailData = null;\ntry { callrailData = $('CallRail - Recent Calls').first().json; } catch(e) {}\nlet callrailSection = '  - No CallRail data available';\nlet totalCalls = 0;\nlet answeredCalls = 0;\nif (callrailData && callrailData.calls) {\n  totalCalls = callrailData.total_records || callrailData.calls.length;\n  answeredCalls = callrailData.calls.filter(c => c.answered).length;\n  const answerRate = totalCalls > 0 ? Math.round((answeredCalls / callrailData.calls.length) * 100) : 0;\n  const topSources = {};\n  callrailData.calls.forEach(c => {\n    const src = c.tracking_source || 'Unknown';\n    topSources[src] = (topSources[src] || 0) + 1;\n  });\n  const sourceList = Object.entries(topSources).sort((a,b) => b[1]-a[1]).slice(0,5).map(([s,n]) => `    * ${s}: ${n} calls`).join('\\n');\n  callrailSection = `  - Total calls: ${totalCalls}\\n  - Answered: ${answeredCalls} (${answerRate}% answer rate)\\n  - Top sources:\\n${sourceList}`;\n}\n\nfunction delta(curr, prev) {\n  if (!prev || prev === 0) return curr > 0 ? '+100%' : '0%';\n  const pct = Math.round(((curr - prev) / prev) * 100);\n  return (pct >= 0 ? '+' : '') + pct + '%';\n}\n\nconst prompt = `You are preparing a call prep brief for ${clientName}. Here is their performance data for the reporting period (${currStart} to ${currEnd}) vs prior period (${prevStart} to ${prevEnd}).\n\nSEARCH CONSOLE (Current vs Previous 30 days):\n- Total clicks: ${gscCurr.clicks} (prev: ${gscPrev.clicks}) — ${delta(gscCurr.clicks, gscPrev.clicks)}\n- Impressions: ${gscCurr.impressions} (prev: ${gscPrev.impressions}) — ${delta(gscCurr.impressions, gscPrev.impressions)}\n- CTR: ${gscCurr.ctr}% (prev: ${gscPrev.ctr}%)\n- Top pages by clicks (current period):\n${gscTopPages}\n\nGOOGLE ANALYTICS (Current vs Previous 30 days):\n- Total sessions: ${ga4Curr.total} (prev: ${ga4Prev.total}) — ${delta(ga4Curr.total, ga4Prev.total)}\n- Organic sessions: ${ga4Curr.organic} (prev: ${ga4Prev.organic}) — ${delta(ga4Curr.organic, ga4Prev.organic)}\n- Direct sessions: ${ga4Curr.direct} (prev: ${ga4Prev.direct})\n- Paid sessions: ${ga4Curr.paid} (prev: ${ga4Prev.paid})\n- New users: ${ga4Curr.newUsers} (prev: ${ga4Prev.newUsers}) — ${delta(ga4Curr.newUsers, ga4Prev.newUsers)}\n- Conversions: ${ga4Curr.conversions} (prev: ${ga4Prev.conversions}) — ${delta(ga4Curr.conversions, ga4Prev.conversions)}\n\nSEMRUSH KEYWORD RANKINGS:\n${semrushSection}\n\nCALLRAIL CALLS (Current 30 days):\n${callrailSection}\n\nCLICKUP COMPLETED TASKS (Last 45 days — ${taskCount} total):\n${completedTasks}\n\n---\n\nBased on this data, write a concise, professional call prep brief covering:\n1. KEY WINS — what improved and what's working well\n2. AREAS OF CONCERN — what declined or needs attention\n3. TALKING POINTS — 3-5 specific things to discuss on the call, with context\n4. QUESTIONS TO ASK THE CLIENT — 2-3 questions to ask based on the data patterns\n\nKeep the tone confident and data-driven. Be specific with numbers. The brief should take about 3-5 minutes to read aloud.`;\n\nreturn [{ json: { prompt, client_name: clientName } }];"
+        "jsCode": "const config = $input.first().json;\nconst clientName = config.client_name;\n\n// Date helpers\nfunction fmt(d) { return d.toISOString().split('T')[0]; }\nconst now = new Date();\nconst currEnd = new Date(now); currEnd.setDate(currEnd.getDate() - 3);\nconst currStart = new Date(currEnd); currStart.setDate(currStart.getDate() - 30);\nconst prevEnd = new Date(currStart); prevEnd.setDate(prevEnd.getDate() - 1);\nconst prevStart = new Date(prevEnd); prevStart.setDate(prevStart.getDate() - 30);\nconst curr_start = fmt(currStart), curr_end = fmt(currEnd);\nconst prev_start = fmt(prevStart), prev_end = fmt(prevEnd);\nconst clickup_since = (Date.now() - 45 * 24 * 60 * 60 * 1000).toString();\n\n// Step 1: Get Google access token\nlet accessToken = null;\ntry {\n  const tokenRes = await fetch('https://oauth2.googleapis.com/token', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },\n    body: `client_id=${encodeURIComponent($vars.GOOGLE_CLIENT_ID)}&client_secret=${encodeURIComponent($vars.GOOGLE_CLIENT_SECRET)}&refresh_token=${encodeURIComponent($vars.GOOGLE_REFRESH_TOKEN)}&grant_type=refresh_token`\n  }).then(r => r.json());\n  accessToken = tokenRes.access_token;\n} catch(e) { console.log('Google token error:', e.message); }\n\n// Step 2: GSC current period\nlet gscCurr = null;\nif (accessToken && config.gsc_domain) {\n  try {\n    gscCurr = await fetch('https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent(config.gsc_domain) + '/searchAnalytics/query', {\n      method: 'POST',\n      headers: { 'Authorization': 'Bearer ' + accessToken, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ startDate: curr_start, endDate: curr_end, dimensions: ['page'], rowLimit: 10 })\n    }).then(r => r.json());\n  } catch(e) { console.log('GSC current error:', e.message); }\n}\n\n// Step 3: GSC previous period\nlet gscPrev = null;\nif (accessToken && config.gsc_domain) {\n  try {\n    gscPrev = await fetch('https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent(config.gsc_domain) + '/searchAnalytics/query', {\n      method: 'POST',\n      headers: { 'Authorization': 'Bearer ' + accessToken, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ startDate: prev_start, endDate: prev_end, dimensions: ['page'], rowLimit: 10 })\n    }).then(r => r.json());\n  } catch(e) { console.log('GSC prev error:', e.message); }\n}\n\n// Step 4: GA4 current\nlet ga4Curr = null;\nif (accessToken && config.ga4_property) {\n  try {\n    ga4Curr = await fetch('https://analyticsdata.googleapis.com/v1beta/' + config.ga4_property + ':runReport', {\n      method: 'POST',\n      headers: { 'Authorization': 'Bearer ' + accessToken, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ dateRanges: [{ startDate: curr_start, endDate: curr_end }], dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }, { name: 'newUsers' }, { name: 'conversions' }] })\n    }).then(r => r.json());\n  } catch(e) { console.log('GA4 current error:', e.message); }\n}\n\n// Step 5: GA4 previous\nlet ga4Prev = null;\nif (accessToken && config.ga4_property) {\n  try {\n    ga4Prev = await fetch('https://analyticsdata.googleapis.com/v1beta/' + config.ga4_property + ':runReport', {\n      method: 'POST',\n      headers: { 'Authorization': 'Bearer ' + accessToken, 'Content-Type': 'application/json' },\n      body: JSON.stringify({ dateRanges: [{ startDate: prev_start, endDate: prev_end }], dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }, { name: 'newUsers' }, { name: 'conversions' }] })\n    }).then(r => r.json());\n  } catch(e) { console.log('GA4 prev error:', e.message); }\n}\n\n// Step 6: ClickUp\nlet clickupTasks = [];\nif (config.clickup_list_id) {\n  try {\n    const cu = await fetch('https://api.clickup.com/api/v2/list/' + config.clickup_list_id + '/task?date_updated_gt=' + clickup_since + '&statuses[]=complete&include_closed=true', {\n      method: 'GET',\n      headers: { 'Authorization': $vars.CLICKUP_API_TOKEN }\n    }).then(r => r.json());\n    clickupTasks = cu.tasks || [];\n  } catch(e) { console.log('ClickUp error:', e.message); }\n}\n\n// Step 7: CallRail\nlet callrailCalls = null;\nif (config.callrail_company_id && config.callrail_account_id) {\n  try {\n    const crKey = config.callrail_api_key === 'cwa' ? $vars.CALLRAIL_CWA_KEY : $vars.CALLRAIL_GPS_KEY;\n    callrailCalls = await fetch('https://api.callrail.com/v3/a/' + config.callrail_account_id + '/calls.json?company_id=' + config.callrail_company_id + '&start_date=' + curr_start + '&end_date=' + curr_end + '&fields=answered,tracking_source&per_page=100', {\n      method: 'GET',\n      headers: { 'Authorization': crKey }\n    }).then(r => r.json());\n  } catch(e) { console.log('CallRail error:', e.message); }\n}\n\nreturn [{\n  json: {\n    client_name: clientName,\n    curr_start, curr_end, prev_start, prev_end,\n    gscCurr, gscPrev, ga4Curr, ga4Prev,\n    clickupTasks, callrailCalls,\n    hasGoogleToken: !!accessToken\n  }\n}];"
       }
     },
     {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567812",
-      "name": "Claude - Generate Brief",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1440,
-        860
-      ],
+      "id": "node-brief-004",
+      "name": "Format and Generate Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [960, 300],
       "parameters": {
-        "method": "POST",
-        "url": "https://api.anthropic.com/v1/messages",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "x-api-key",
-              "value": "={{ $vars.ANTHROPIC_API_KEY }}"
-            },
-            {
-              "name": "anthropic-version",
-              "value": "2023-06-01"
-            },
-            {
-              "name": "content-type",
-              "value": "application/json"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "body": "={{ JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 2000, messages: [{ role: 'user', content: $('Format Data for Claude').first().json.prompt }] }) }}"
+        "jsCode": "const data = $input.first().json;\nconst clientName = data.client_name;\n\n// --- Process GSC data ---\nfunction sumGSC(gscData) {\n  if (!gscData || !gscData.rows || !gscData.rows.length) return { clicks: 0, impressions: 0, ctr: '0%', position: 'N/A', rowCount: 0 };\n  let clicks = 0, impressions = 0, posSum = 0;\n  for (const row of gscData.rows) {\n    clicks += row.clicks || 0;\n    impressions += row.impressions || 0;\n    posSum += row.position || 0;\n  }\n  const rowCount = gscData.rows.length;\n  return {\n    clicks,\n    impressions,\n    ctr: impressions > 0 ? ((clicks / impressions) * 100).toFixed(2) + '%' : '0%',\n    position: rowCount > 0 ? (posSum / rowCount).toFixed(1) : 'N/A',\n    rowCount\n  };\n}\n\nconst gscCurrStats = sumGSC(data.gscCurr);\nconst gscPrevStats = sumGSC(data.gscPrev);\nconst gscClicksDiff = gscCurrStats.clicks - gscPrevStats.clicks;\nconst gscClicksPct = gscPrevStats.clicks > 0 ? ((gscClicksDiff / gscPrevStats.clicks) * 100).toFixed(1) : 'N/A';\n\n// --- Process GA4 data ---\nfunction processGA4(ga4Data) {\n  if (!ga4Data || !ga4Data.rows || !ga4Data.rows.length) return { totalSessions: 0, organicSessions: 0, newUsers: 0, conversions: 0, channels: [] };\n  let totalSessions = 0, organicSessions = 0, newUsers = 0, conversions = 0;\n  const channels = [];\n  for (const row of ga4Data.rows) {\n    const channel = (row.dimensionValues && row.dimensionValues[0] && row.dimensionValues[0].value) || 'Unknown';\n    const sessions = parseInt((row.metricValues && row.metricValues[0] && row.metricValues[0].value) || '0', 10);\n    const nu = parseInt((row.metricValues && row.metricValues[1] && row.metricValues[1].value) || '0', 10);\n    const conv = parseFloat((row.metricValues && row.metricValues[2] && row.metricValues[2].value) || '0');\n    totalSessions += sessions;\n    newUsers += nu;\n    conversions += conv;\n    if (channel.toLowerCase().includes('organic')) organicSessions += sessions;\n    channels.push({ channel, sessions });\n  }\n  channels.sort((a, b) => b.sessions - a.sessions);\n  return { totalSessions, organicSessions, newUsers, conversions: Math.round(conversions), channels: channels.slice(0, 5) };\n}\n\nconst ga4CurrStats = processGA4(data.ga4Curr);\nconst ga4PrevStats = processGA4(data.ga4Prev);\nconst sessionsDiff = ga4CurrStats.totalSessions - ga4PrevStats.totalSessions;\nconst sessionsPct = ga4PrevStats.totalSessions > 0 ? ((sessionsDiff / ga4PrevStats.totalSessions) * 100).toFixed(1) : 'N/A';\nconst organicDiff = ga4CurrStats.organicSessions - ga4PrevStats.organicSessions;\nconst organicPct = ga4PrevStats.organicSessions > 0 ? ((organicDiff / ga4PrevStats.organicSessions) * 100).toFixed(1) : 'N/A';\n\n// --- Format ClickUp tasks ---\nlet clickupSection = 'No ClickUp data available.';\nif (data.clickupTasks && data.clickupTasks.length > 0) {\n  const taskLines = data.clickupTasks.slice(0, 20).map(t => {\n    const status = (t.status && t.status.status) ? t.status.status : 'unknown';\n    return `  - ${t.name} [${status}]`;\n  });\n  clickupSection = `${data.clickupTasks.length} completed/updated tasks in last 45 days:\\n${taskLines.join('\\n')}`;\n} else if (data.clickupTasks && data.clickupTasks.length === 0) {\n  clickupSection = 'No completed tasks found in the last 45 days.';\n}\n\n// --- Format CallRail data ---\nlet callrailSection = 'No CallRail data available.';\nif (data.callrailCalls && data.callrailCalls.calls) {\n  const calls = data.callrailCalls.calls;\n  const total = calls.length;\n  const answered = calls.filter(c => c.answered).length;\n  const missed = total - answered;\n  const sourceMap = {};\n  for (const c of calls) {\n    const src = c.tracking_source || 'Unknown';\n    sourceMap[src] = (sourceMap[src] || 0) + 1;\n  }\n  const topSources = Object.entries(sourceMap).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([src, cnt]) => `    ${src}: ${cnt}`).join('\\n');\n  callrailSection = `Total calls: ${total} | Answered: ${answered} | Missed: ${missed}\\n  Top sources:\\n${topSources}`;\n}\n\n// --- Build channel summary ---\nconst channelSummary = ga4CurrStats.channels.length > 0\n  ? ga4CurrStats.channels.map(c => `    ${c.channel}: ${c.sessions} sessions`).join('\\n')\n  : '    No channel data available';\n\n// --- Build prompt ---\nconst prompt = `You are preparing a concise call prep brief for an SEO/digital marketing agency client call. Use the data below to write a structured brief that the account manager can reference during the client call.\n\nClient: ${clientName}\nDate Range (Current): ${data.curr_start} to ${data.curr_end}\nDate Range (Previous): ${data.prev_start} to ${data.prev_end}\n\n=== GOOGLE SEARCH CONSOLE ===\nCurrent Period:\n  Clicks: ${gscCurrStats.clicks}\n  Impressions: ${gscCurrStats.impressions}\n  CTR: ${gscCurrStats.ctr}\n  Avg Position: ${gscCurrStats.position}\n\nPrevious Period:\n  Clicks: ${gscPrevStats.clicks}\n  Impressions: ${gscPrevStats.impressions}\n  CTR: ${gscPrevStats.ctr}\n  Avg Position: ${gscPrevStats.position}\n\nPeriod-over-Period Change:\n  Clicks: ${gscClicksDiff > 0 ? '+' : ''}${gscClicksDiff} (${gscClicksPct}%)\n\n=== GOOGLE ANALYTICS 4 ===\nCurrent Period:\n  Total Sessions: ${ga4CurrStats.totalSessions}\n  Organic Sessions: ${ga4CurrStats.organicSessions}\n  New Users: ${ga4CurrStats.newUsers}\n  Conversions: ${ga4CurrStats.conversions}\n\nPrevious Period:\n  Total Sessions: ${ga4PrevStats.totalSessions}\n  Organic Sessions: ${ga4PrevStats.organicSessions}\n  New Users: ${ga4PrevStats.newUsers}\n  Conversions: ${ga4PrevStats.conversions}\n\nPeriod-over-Period Change:\n  Sessions: ${sessionsDiff > 0 ? '+' : ''}${sessionsDiff} (${sessionsPct}%)\n  Organic Sessions: ${organicDiff > 0 ? '+' : ''}${organicDiff} (${organicPct}%)\n\nTop Channels (Current Period):\n${channelSummary}\n\n=== CLICKUP (Recent Completed Work) ===\n${clickupSection}\n\n=== CALLRAIL (Call Tracking) ===\n${callrailSection}\n\n=== INSTRUCTIONS ===\nWrite a structured call prep brief with these sections:\n1. **Quick Summary** - 2-3 sentences on overall performance trend\n2. **SEO Performance** - Key GSC metrics and what they mean for the client\n3. **Website Traffic** - GA4 highlights, channel breakdown, conversion notes\n4. **Work Completed** - Summary of ClickUp tasks done (what we've been working on)\n5. **Call Tracking** - Phone call volume and quality insights\n6. **Talking Points** - 3-5 specific things to discuss or highlight on the call\n7. **Watch Items** - Any concerns or areas needing attention\n\nKeep it concise, professional, and actionable. Use plain language the client will understand.`;\n\n// --- Call Claude API ---\nlet brief = 'Error generating brief.';\ntry {\n  const claudeRes = await fetch('https://api.anthropic.com/v1/messages', {\n    method: 'POST',\n    headers: {\n      'x-api-key': $vars.ANTHROPIC_API_KEY,\n      'anthropic-version': '2023-06-01',\n      'content-type': 'application/json'\n    },\n    body: JSON.stringify({\n      model: 'claude-sonnet-4-6',\n      max_tokens: 2000,\n      messages: [{ role: 'user', content: prompt }]\n    })\n  }).then(r => r.json());\n  if (claudeRes && claudeRes.content && claudeRes.content[0] && claudeRes.content[0].text) {\n    brief = claudeRes.content[0].text;\n  } else {\n    brief = 'Claude returned an unexpected response format: ' + JSON.stringify(claudeRes);\n  }\n} catch(e) {\n  brief = 'Claude API error: ' + e.message;\n}\n\nreturn [{\n  json: {\n    brief,\n    client_name: clientName\n  }\n}];"
       }
     },
     {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567813",
+      "id": "node-respond-005",
       "name": "Respond to Webhook",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [
-        1680,
-        860
-      ],
+      "position": [1200, 300],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ brief: $('Claude - Generate Brief').first().json.content[0].text, client: $('Format Data for Claude').first().json.client_name, generated: new Date().toISOString() }) }}"
+        "responseBody": "={{ JSON.stringify({ brief: $('Format and Generate Brief').first().json.brief, client: $('Format and Generate Brief').first().json.client_name, generated: new Date().toISOString() }) }}"
       }
     }
   ],
@@ -307,113 +81,25 @@
       "main": [
         [
           {
-            "node": "Refresh Google Token",
+            "node": "Fetch All Data",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Refresh Google Token": {
+    "Fetch All Data": {
       "main": [
         [
           {
-            "node": "GSC - Current Period",
+            "node": "Format and Generate Brief",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "GSC - Current Period": {
-      "main": [
-        [
-          {
-            "node": "GSC - Previous Period",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GSC - Previous Period": {
-      "main": [
-        [
-          {
-            "node": "GA4 - Current Period",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GA4 - Current Period": {
-      "main": [
-        [
-          {
-            "node": "GA4 - Previous Period",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GA4 - Previous Period": {
-      "main": [
-        [
-          {
-            "node": "ClickUp - Recent Tasks",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "ClickUp - Recent Tasks": {
-      "main": [
-        [
-          {
-            "node": "Semrush - Keywords",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Semrush - Keywords": {
-      "main": [
-        [
-          {
-            "node": "CallRail - Recent Calls",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "CallRail - Recent Calls": {
-      "main": [
-        [
-          {
-            "node": "Format Data for Claude",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format Data for Claude": {
-      "main": [
-        [
-          {
-            "node": "Claude - Generate Brief",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Claude - Generate Brief": {
+    "Format and Generate Brief": {
       "main": [
         [
           {
@@ -424,15 +110,5 @@
         ]
       ]
     }
-  },
-  "active": false,
-  "settings": {
-    "executionOrder": "v1"
-  },
-  "versionId": "1",
-  "meta": {
-    "templateCredsSetupCompleted": true
-  },
-  "id": "gps-call-prep-001",
-  "tags": []
+  }
 }
